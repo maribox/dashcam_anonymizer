@@ -2,12 +2,6 @@
 
 Blur faces and license plates in images and videos using YOLOv8.
 
-## Before / After
-
-<p align="center">
-<img src="media/face_blur.jpg" width="400"/>
-<img src="out/blurred/face_blur_blurred.jpg" width="400"/>
-</p>
 
 ## Setup
 

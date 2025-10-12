@@ -13,3 +13,8 @@ dependencies = [
     "rich>=14.2.0",
     "ultralytics>=8.3.212",
 ]
+
+[tool.uv]
+dev-dependencies = [
+    "ruff>=0.8.4",
+]

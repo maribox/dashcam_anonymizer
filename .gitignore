@@ -1,12 +1,14 @@
 images/*
 runs/*
+annot_txt/*
+blurred_images/*
+blurred_videos/*
 
 **/*.mp4
 model/best.pt
 **/*.json
 .vscode/
 annot_jsons/*.json
-blurred_videos/*.mp4
 .DS_Store/
 videos/.DS_Store/
 .DS_Store

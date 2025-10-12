@@ -1,0 +1,15 @@
+[project]
+name = "dashcam-anonymizer"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "gdown>=5.2.0",
+    "natsort>=8.4.0",
+    "numpy==1.26.4",
+    "opencv-python==4.9.0.80",
+    "pybboxes>=0.1.6",
+    "rich>=14.2.0",
+    "ultralytics>=8.3.212",
+]

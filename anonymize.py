@@ -13,7 +13,7 @@ import pybboxes as pbx
 from natsort import natsorted
 from rich.console import Console
 from rich.progress import track
-from ultralytics.models.yolo import YOLO
+from ultralytics import YOLO
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
@@ -109,7 +109,8 @@ def process_images(model, images):
     device = "cuda:0" if GPU_AVAIL else "cpu"
     console.print(f"Running YOLO detection on images (device: {device})...", style="bold green")
 
-    _ = model(
+    # Use stream=True to avoid loading all results into RAM at once
+    results = model(
         source=str(MEDIA_PATH),
         save=False,
         save_txt=True,
@@ -117,7 +118,11 @@ def process_images(model, images):
         device=device,
         project="runs/detect/",
         name="yolo_images_pred",
+        stream=True,
     )
+    # Consume the generator to ensure all predictions are saved
+    for _ in results:
+        pass
 
     # Create temp annotation directory
     annot_txt_path = Path("annot_txt")
@@ -225,7 +230,8 @@ def process_videos(model, videos):
     device = "cuda:0" if GPU_AVAIL else "cpu"
     console.print(f"Running YOLO detection on videos (device: {device})...", style="bold green")
 
-    _ = model(
+    # Use stream=True to avoid loading all results into RAM at once
+    results = model(
         source=str(MEDIA_PATH),
         save=False,
         save_txt=True,
@@ -233,7 +239,11 @@ def process_videos(model, videos):
         device=device,
         project="runs/detect/",
         name="yolo_videos_pred",
+        stream=True,
     )
+    # Consume the generator to ensure all predictions are saved
+    for _ in results:
+        pass
 
     # Generate JSONs from YOLO annotations
     console.print("Generating detection JSONs...", style="bold green")
